@@ -1,0 +1,49 @@
+[
+  {
+    "plantId": 1,
+    "plantName": "Snake Plant",
+    "category": "Air Purifier",
+    "price": 18,
+    "rating": 4.8,
+    "image": "https://i.ibb.co.com/8DCgcVnZ/snak-plant.webp"
+  },
+  {
+    "plantId": 2,
+    "plantName": "Peace Lily",
+    "category": "Flowering",
+    "price": 25,
+    "rating": 4.7,
+    "image": "https://i.ibb.co.com/DHnDdj32/peace-lily.jpg"
+  },
+  {
+    "plantId": 3,
+    "plantName": "Croton",
+    "category": "Flowering",
+    "price": 25,
+    "rating": 4,
+    "image": "https://i.ibb.co.com/SXZD5yHM/croton.jpg"
+  },
+  {
+    "plantId": 4,
+    "plantName": "Alo Vera",
+    "category": "Flowering",
+    "price": 25,
+    "rating": 4.9,
+    "image": "https://i.ibb.co.com/nSHtsKC/alovera.jpg"
+  } ,{
+    "plantId": 3,
+    "plantName": "Rose",
+    "category": "Flowering",
+    "price": 25,
+    "rating": 5,
+    "image": "https://i.ibb.co.com/bjXqD4My/rose.jpg"
+  },
+   {
+    "plantId": 3,
+    "plantName": "Tulip",
+    "category": "Flowering",
+    "price": 25,
+    "rating": 4.25,
+    "image": "https://i.ibb.co.com/XkpKv9b6/tulip-plant.jpg"
+  }
+]

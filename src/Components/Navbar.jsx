@@ -41,7 +41,7 @@ const Navbar = () => {
         </div>
         
       <div className="flex justify-center items-center gap-2">
-        <img className=" h-[50px] w-[50px] rounded-full" src={logo} alt="Logo" />
+        <img className=" h-[35px] w-[35px] rounded-full " src={logo} alt="Logo" />
         <a className="text-white text-2xl font-bold ">GreenNest</a>
       </div>
 
