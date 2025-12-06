@@ -1,14 +1,13 @@
 import React from "react";
 import Navbar from "../Components/Navbar";
-import { Outlet } from "react-router";
+import { Outlet, useNavigation } from "react-router";
 import Footer from "../Components/footer";
-import Hero from "../Components/Hero";
-import TopRated from "../Components/TopRated";
-import CareTips from "../Components/CareTips";
-import Experts from "../Components/Experts";
-import ExtraSection from "../Components/ExtraSection";
+import Loading from "../Pages/Loading";
+import { ToastContainer } from "react-toastify";
 
 const HomeLayout = () => {
+  const {state} = useNavigation();
+
   return (
     <div>
       <nav>
@@ -16,26 +15,23 @@ const HomeLayout = () => {
       </nav>
 
       <main>
+       <section>
+        <ToastContainer 
+         position="top-center"
+        autoClose={2000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}        
+        pauseOnHover
+        draggable
+        theme="colored"
+        style={{ zIndex: 9999 }}
+        
+        />
+       </section>
         <section>
-          <Hero></Hero>
-        </section>
-        <section>
-          <TopRated></TopRated>
-        </section>
-        <section>
-            <CareTips></CareTips>
-        </section>
-        <section>
-            <Experts></Experts>
-        </section>
-        <section>
-            <ExtraSection></ExtraSection>
-        </section>
-
-
-
-        <section>
-            <Outlet></Outlet>
+           {state =="loading"? <Loading></Loading>:<Outlet></Outlet>}
         </section>
       </main>
       <footer>

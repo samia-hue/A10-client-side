@@ -1,15 +1,45 @@
-import React from "react";
-import { NavLink } from "react-router";
+import React, { useEffect, useState } from "react";
+import { Link, NavLink } from "react-router";
 import logo from "../assets/logo.jpeg"
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { auth } from "../firebase/firebase.config";
+import {toast } from 'react-toastify';
 
 const Navbar = () => {
+
+  const [user, setUser] = useState(null);
+
   const links = (
     <>
-      <NavLink to="/home" ><li className="bg-[#15803d] text-white text-[16px]  "><a>Home</a></li> </NavLink>
-      <NavLink to="/plants" ><li className="bg-[#15803d] text-white text-[16px]"><a>Plants</a></li> </NavLink>
-      <NavLink to="/profile" ><li className="bg-[#15803d] text-white text-[16px] "><a>My Profile</a></li> </NavLink>
+      <NavLink to="/" ><li className="bg-[#15803d] text-white text-[16px]  "><a>Home</a></li> </NavLink>
+      <NavLink to="plants" ><li className="bg-[#15803d] text-white text-[16px]"><a>Plants</a></li> </NavLink>
+      <NavLink to="profile" ><li className="bg-[#15803d] text-white text-[16px] "><a>My Profile</a></li> </NavLink>
+      <NavLink to="/add-services" ><li className="bg-[#15803d] text-white text-[16px] "><a>Add Services</a></li> </NavLink>
     </>
   );
+
+  useEffect(()=>{
+   const unSubscribe =   onAuthStateChanged(auth, (currentUser) =>{
+
+            setUser(currentUser);
+            
+        })
+        return ()=>{
+            unSubscribe();
+        }
+    },[])
+
+  const handleLogOut = () =>{
+    // console.log("logout click");
+    signOut(auth).then(() =>{
+      toast.success("Logged out successfully!");
+;
+      setUser(null)
+    }).catch(error =>{
+      toast.success(error.message)
+    })
+    
+  }
 
   return (
     <div className="navbar bg-[#15803d] shadow-sm p-5 ">
@@ -52,10 +82,16 @@ const Navbar = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <a className="btn btn-secondary">Login</a>
+
+        {user ? <button onClick={handleLogOut} className="btn btn-secondary px-10">LogOut</button> :<Link to="/login"><a className="btn btn-secondary">Login</a></Link> }
+
+
       </div>
+      
     </div>
   );
 };
 
 export default Navbar;
+
+
